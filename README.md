@@ -12,6 +12,7 @@ Elastic and Microsoft Defender raised plenty of alerts, so the attack was not mi
 
 ## The problem
 
+
 A detection engineer had drafted five rules, one for each stage of the attack. Each one relied on an **artifact**: something ARTEX happened to leave behind, or something an AI attacker was assumed to leave.
 
 | Artifact (easy to change) | Behaviour (hard to avoid) |
@@ -33,6 +34,7 @@ Each detection has its own file covering the original weakness, the problems I f
 | 3 | IIS worker process spawns a command interpreter | `03-web-shell.md` | To do |
 | 4 | Burst of distinct discovery tools on one host | `04-discovery-burst.md` | To do |
 | 5 | Code execution on virtual machines through the Azure control plane | `05-azure-code-execution.md` | To do |
+<img width="1443" height="621" alt="image" src="https://github.com/user-attachments/assets/cf36b473-8e6d-4a45-a0b9-0f527d9afd12" />
 
 ## What Detection-as-Code means
 
@@ -44,6 +46,7 @@ Detection-as-Code (DaC) means managing detection rules the way developers manage
 - **Controlled deployment:** approved rules reach the SIEM the same way every time.
 
 It does not replace the analyst. Understanding the threat and knowing what is normal in the environment still take human judgement.
+<img width="1443" height="697" alt="image" src="https://github.com/user-attachments/assets/b86b9609-73b3-46d7-b328-72474712e4b9" />
 
 ## The pipeline
 
@@ -59,6 +62,7 @@ Every rule goes through these steps in the lab:
 | 6. Merge | The rule is deployed. |
 
 Step 4 is what exposes rules built on artifacts: they can match the original attack and still miss the next one.
+<img width="1443" height="697" alt="image" src="https://github.com/user-attachments/assets/9c34695c-019b-4e9d-b56f-b0a95a28265e" />
 
 ## Rules to remember
 
