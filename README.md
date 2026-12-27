@@ -80,7 +80,7 @@ Against an attacker working at machine speed, those minutes matter.
 
 ## Credits
 
-- **Lab, scenario and original draft rules:** [TryHackMe](https://tryhackme.com)
+- **Lab, scenario and original draft rules:** [TryHackMe](https://tryhackme.com/room/detectingartexattacks)
 - **Log data:** AIR-DS-2026-001 v1.0.0, "ARTEX vs Mizan Chain", by Renzon Cruz, licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
 This repository is for learning. Test and tune the rules before using them in another environment.
