@@ -12,13 +12,14 @@ The Mizan Pay portal has a public page, `/Track.aspx`, that looks up a transfer 
 
 The payloads kept changing. Even the scratch table that stored command output had two different names in requests sent two seconds apart: `artx_9d2f5d30`, then `artex_out`.
 
+<img width="1443" height="697" alt="1798408218059_image" src="https://github.com/user-attachments/assets/f4a03036-dff8-43bf-bdcc-d46f4caf5c3d" />
+
 ## 2. The rule I was given
 
-![The original rule](images/01-original-rule.png)
 
 I ran the pipeline before changing anything, to understand the problem first.
 
-![First run: 0% score](images/02-first-run-0-percent.png)
+<img width="1443" height="697" alt="1798408283508_image" src="https://github.com/user-attachments/assets/d5f857ce-eb87-47bc-8029-2f1667ec3acb" />
 
 | Score | True positives | False positives | False negatives |
 |---|---|---|---|
@@ -46,6 +47,9 @@ selection:
 
 In the Pyramid of Pain, IP addresses, domain names and table names are easy for an attacker to change. TTPs, at the top, are much harder. An AI agent makes this gap even bigger, because it can pick new names on every request.
 
+<img width="614" height="660" alt="1798408712362_image" src="https://github.com/user-attachments/assets/cbdaed55-c0cf-4b01-83ba-57453f540850" />
+
+
 So I looked for what the attacker cannot avoid. The incident report says a real reference has only two shapes:
 
 - `TX` followed by 8 digits
@@ -64,7 +68,7 @@ detection:
   condition: selection and not 1 of filter_*
 ```
 
-![Second run: 99% score, two failed bypass attempts](images/03-second-run-99-percent.png)
+<img width="1354" height="499" alt="1798408651590_image" src="https://github.com/user-attachments/assets/faae233c-e061-4078-a524-47617c2930cc" />
 
 | Score | True positives | False positives | False negatives |
 |---|---|---|---|
@@ -84,7 +88,8 @@ Great progress: the environment validation passed. But the red team test still g
 url.path|re: '/[Tt][Rr][Aa][Cc][Kk][.][Aa][Ss][Pp][Xx]'
 ```
 
-![Attempt 4 passes, attempt 2 still fails](images/04-attempt-4-fixed.png)
+<img width="1137" height="240" alt="1798409135637_image" src="https://github.com/user-attachments/assets/6064ac6b-bf0e-4885-846b-331c1a835164" />
+
 
 This one was easy to understand. Only attempt 2 was left.
 
@@ -157,7 +162,8 @@ detection:
 
 In plain English: **alert on a request to the tracking page if there is extra text around the reference, or if the reference is not valid. Ignore requests with no query.**
 
-![Final run: every check passes](images/05-final-run-100-percent.png)
+<img width="1245" height="897" alt="1798409345194_image" src="https://github.com/user-attachments/assets/9c3af144-27f2-4bb3-9329-44dbba611631" />
+
 
 | Version | Score | True positives | False positives | False negatives | Bypass tests |
 |---|---|---|---|---|---|
@@ -167,7 +173,8 @@ In plain English: **alert on a request to the tracking page if there is extra te
 
 The 29 missed events are gone too. They were probably requests like `ref=TX88000013'`, where a valid reference is followed by extra text.
 
-![Pull request merged](images/06-merged.png)
+<img width="1245" height="897" alt="1798409384687_image" src="https://github.com/user-attachments/assets/bc59c355-a246-4a7a-aacd-7960745f2f88" />
+
 
 ## 8. What this rule cannot see
 
